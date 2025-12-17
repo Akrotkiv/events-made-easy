@@ -306,6 +306,8 @@ function eme_delete_carpooling_entry( $carpooling_id ) {
  * Get food menu options for dropdown field
  */
 function eme_get_food_menu_options( $event_id ) {
+	$event = eme_get_event( $event_id );
+	$currency = isset( $event['currency'] ) ? $event['currency'] : '';
 	$menu_items = eme_get_food_menu( $event_id );
 	$options = [];
 
@@ -313,7 +315,11 @@ function eme_get_food_menu_options( $event_id ) {
 		$label = esc_html( $item['dish_name'] );
 
 		if ( ! empty( $item['dish_price'] ) && $item['dish_price'] > 0 ) {
-			$label .= ' (+' . eme_localized_price( $item['dish_price'] ) . ')';
+			if ( ! empty( $currency ) ) {
+				$label .= ' (+' . eme_localized_price( $item['dish_price'], $currency ) . ')';
+			} else {
+				$label .= ' (+' . number_format( $item['dish_price'], 2 ) . ')';
+			}
 		}
 
 		if ( ! empty( $item['dietary_info'] ) ) {
@@ -722,11 +728,18 @@ function eme_food_menu_shortcode( $atts ) {
 		return '<p>Please specify an event_id.</p>';
 	}
 
+	$event = eme_get_event( $event_id );
+	if ( empty( $event ) ) {
+		return '<p>Event not found.</p>';
+	}
+
 	$menu_items = eme_get_food_menu( $event_id );
 
 	if ( empty( $menu_items ) ) {
 		return '<p>No food menu available for this event.</p>';
 	}
+
+	$currency = isset( $event['currency'] ) ? $event['currency'] : '';
 
 	$output = '<div class="eme-food-menu">';
 	$output .= '<h3>Food Menu</h3>';
@@ -737,7 +750,11 @@ function eme_food_menu_shortcode( $atts ) {
 		$output .= '<strong>' . esc_html( $item['dish_name'] ) . '</strong>';
 
 		if ( $atts['show_price'] && ! empty( $item['dish_price'] ) && $item['dish_price'] > 0 ) {
-			$output .= ' - ' . eme_localized_price( $item['dish_price'] );
+			if ( ! empty( $currency ) ) {
+				$output .= ' - ' . eme_localized_price( $item['dish_price'], $currency );
+			} else {
+				$output .= ' - ' . number_format( $item['dish_price'], 2 );
+			}
 		}
 
 		if ( $atts['show_dietary'] && ! empty( $item['dietary_info'] ) ) {

@@ -296,8 +296,12 @@ function eme_create_tables( $db_version ) {
 	eme_create_attendances_table( $charset, $collate, $db_version, $db_prefix );
 	eme_create_task_tables( $charset, $collate, $db_version, $db_prefix );
 	eme_create_todos_tables( $charset, $collate, $db_version, $db_prefix );
-	eme_create_food_menu_table( $charset, $collate, $db_version, $db_prefix );
-	eme_create_carpooling_table( $charset, $collate, $db_version, $db_prefix );
+	if ( function_exists( 'eme_create_food_menu_table' ) ) {
+		eme_create_food_menu_table( $charset, $collate, $db_version, $db_prefix );
+	}
+	if ( function_exists( 'eme_create_carpooling_table' ) ) {
+		eme_create_carpooling_table( $charset, $collate, $db_version, $db_prefix );
+	}
 }
 
 function eme_create_events_table( $charset, $collate, $db_version, $db_prefix ) {
