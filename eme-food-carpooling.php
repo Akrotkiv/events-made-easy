@@ -631,19 +631,19 @@ function eme_carpooling_admin_page() {
  */
 function eme_food_carpooling_admin_menu() {
 	add_submenu_page(
-		'events-manager',
-		'Food Menu',
-		'Food Menu',
-		'manage_options',
+		'eme-manager',
+		__( 'Food Menu', 'events-made-easy' ),
+		__( 'Food Menu', 'events-made-easy' ),
+		get_option( 'eme_cap_settings', 'manage_options' ),
 		'eme-food-menu',
 		'eme_food_menu_admin_page'
 	);
 
 	add_submenu_page(
-		'events-manager',
-		'Carpooling',
-		'Carpooling',
-		'manage_options',
+		'eme-manager',
+		__( 'Carpooling', 'events-made-easy' ),
+		__( 'Carpooling', 'events-made-easy' ),
+		get_option( 'eme_cap_settings', 'manage_options' ),
 		'eme-carpooling',
 		'eme_carpooling_admin_page'
 	);
