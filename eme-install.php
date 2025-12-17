@@ -33,6 +33,8 @@ define( 'EME_ATTENDANCES_TBNAME', 'eme_attendances' );
 define( 'EME_TODOS_TBNAME', 'eme_todos' );
 define( 'EME_TASKS_TBNAME', 'eme_tasks' );
 define( 'EME_TASK_SIGNUPS_TBNAME', 'eme_task_signups' );
+define( 'EME_FOOD_MENU_TBNAME', 'eme_food_menu' );
+define( 'EME_CARPOOLING_TBNAME', 'eme_carpooling' );
 
 function eme_install( $networkwide ) {
 	if ( function_exists( 'is_multisite' ) && is_multisite() ) {
@@ -294,6 +296,8 @@ function eme_create_tables( $db_version ) {
 	eme_create_attendances_table( $charset, $collate, $db_version, $db_prefix );
 	eme_create_task_tables( $charset, $collate, $db_version, $db_prefix );
 	eme_create_todos_tables( $charset, $collate, $db_version, $db_prefix );
+	eme_create_food_menu_table( $charset, $collate, $db_version, $db_prefix );
+	eme_create_carpooling_table( $charset, $collate, $db_version, $db_prefix );
 }
 
 function eme_create_events_table( $charset, $collate, $db_version, $db_prefix ) {

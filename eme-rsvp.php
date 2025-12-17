@@ -2072,6 +2072,10 @@ function eme_db_insert_booking( $event, $booker, $booking ) {
         $booking['booking_id'] = $booking_id;
         eme_add_persongroups( $booking['person_id'], $event['event_properties']['rsvp_addpersontogroup'] );
         eme_store_booking_answers( $booking );
+
+        // Hook for additional processing after booking insertion
+        do_action( 'eme_insert_booking_action', $booking_id, $booking, $booker );
+
         return $booking_id;
     } else {
         return false;
